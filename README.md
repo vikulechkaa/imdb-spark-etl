@@ -1,2 +1,21 @@
-# imdb-spark-etl
-Lab 4: Spark SQL ETL pipeline over the IMDb non-commercial datasets
+# Spark ETL для даних IMDb
+
+**ЛР №4 «Створення ETL-конвеєра для обробки даних»**, дисципліна «Методи та засоби інженерії даних та знань».
+Студентка: Сальна Вікторія Олександрівна, група 501-ТН.
+
+## Що робить конвеєр
+| Етап | Реалізація |
+|------|-----------|
+| Extract | завантаження 7 файлів IMDb, читання TSV зі схемами (`read_data`), проміжний шар Parquet (`to_parquet`) |
+| Transform | 8 завдань, переважно на Spark SQL; віконні функції для рейтингів |
+| Load | запис кожного результату в TSV (`write_data`) і перевірка записаних файлів |
+
+Популярність творів у завданнях 7–8 оцінюється **зваженим рейтингом IMDb**:
+`WR = v/(v+m)·R + m/(v+m)·C`, m = 25 000.
+
+## Як запустити
+1. Відкрити `notebooks/LR4_Salna_IMDb_ETL.ipynb` у Google Colab.
+2. Runtime → Run all. Дані завантажуються з https://datasets.imdbws.com/ автоматично.
+
+## Робота з Git
+Гілки `main` і `develop`; кожен етап виконано в окремій гілці `feature/...` та злито в `develop` через pull request, після чого `develop` злито в `main`.
